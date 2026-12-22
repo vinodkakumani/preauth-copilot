@@ -1,8 +1,10 @@
 # PreAuth Pilot
 
-**Paste an HL7 v2 or X12 278 message → an LLM agent checks prior-authorization eligibility using five deterministic tools, one visible step at a time.**
+**Prior-auth eligibility checks that show their work.**
 
-Assignment 3 — an agentic AI Chrome plugin (after AI Pulse and Tender Scout).
+Paste an HL7 v2 or X12 278 message. PreAuth Pilot's agent reads it, runs the
+payer checks it needs, and tells you whether the prior-authorization request
+is ready to submit — showing every thought, tool call and result.
 
 <img src="docs/screenshots/02-result.png" width="430" alt="PreAuth Pilot side panel: READY_TO_SUBMIT verdict and a five-step agent trace">
 
@@ -64,7 +66,7 @@ transcript and the model gets another turn to correct itself — for example the
 unknown-member log shows the eligibility lookup failing and the model ending
 in `NEEDS_REVIEW` instead of inventing an answer.
 
-The loop (`agent/loop.py`) follows the Session 3 pattern:
+The loop (`agent/loop.py`) is deliberately small:
 
 1. messages = `[system prompt, user message with the raw HL7/X12]`.
 2. Call the LLM with **the entire messages array rendered as one prompt** —
@@ -134,7 +136,7 @@ agent/parsers.py      deterministic HL7 v2 and X12 278 parsers
 mock_api/router.py    simulated payer eligibility / policy / network / auth APIs
 data/                 synthetic members, policies, providers, authorizations
 examples/             five HL7 / X12 inputs + index.json
-logs/                 recorded LLM conversation logs (the submission logs)
+logs/                 recorded LLM conversation logs for the five examples
 scripts/              record_examples.py, e2e-extension.mjs
 tests/                26 deterministic tests (no API calls)
 ```
@@ -159,18 +161,18 @@ step cards/verdict, and exercises Download JSON and Clear. Screenshots land in
 ## Demo video
 
 Recording plan and narration: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md).
-Add the uploaded YouTube link here before submitting: **`<!-- YouTube link -->`**
+Demo video URL: **`<!-- YouTube link -->`**
 
 ## Limits (deliberate)
 
-This is a class demo, not a clinical system. HL7 parsing covers the fields the
-demo needs (ADT with a PR1 procedure) rather than every HL7 message; X12
+This is a working prototype, not a clinical system. HL7 parsing covers the fields the
+prototype needs (ADT with a PR1 procedure) rather than every HL7 message; X12
 parsing accepts 278 requests only; the payer is a local mock; there is no
 submission, authentication, audit log or persistence. Every identifier the
 agent passes to a lookup must come from `parse_message`; the prompt and tool
 hints both enforce that.
 
-The point of the experiment for OpenInterLinkX is the shape: tool
+PreAuth Pilot is also the first agent surface for OpenInterLinkX: tool
 descriptions/JSON Schemas, deterministic validation, readable error hints and
 a complete agent trace — the same contract a module registry will need.
 

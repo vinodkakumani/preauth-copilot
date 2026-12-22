@@ -1,4 +1,4 @@
-# Submission logs
+# Example run logs
 
 These are live runs of the agent (`gemini-3.1-flash-lite`) recorded by
 `scripts/record_examples.py` through `POST /api/check`.

@@ -1,6 +1,6 @@
 """The PreAuth Pilot agent loop.
 
-This follows the Session 3 pattern: every LLM call sees the entire transcript
+The loop is deliberately simple: every LLM call sees the entire transcript
 so far (system prompt, user message, every assistant reply and every tool
 result), the reply is parsed as JSON, and a tool call is executed before the
 next LLM call. The loop ends when the model returns a verdict.
@@ -49,8 +49,8 @@ def parse_json_reply(text: str) -> dict[str, Any]:
 def render_prompt(messages: list[dict[str, str]]) -> str:
     """Turn the whole message history into the prompt for the next LLM call.
 
-    Mirrors the Session 3 helper: the next query contains every earlier user
-    message, assistant reply and tool result - no summarising, no trimming.
+    The next query contains every earlier user message, assistant reply and
+    tool result - no summarising, no trimming.
     """
     chunks: list[str] = []
     for message in messages:

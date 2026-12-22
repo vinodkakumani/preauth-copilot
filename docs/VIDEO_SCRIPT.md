@@ -25,10 +25,10 @@ needed unless you want a 5-second "the mock payer API is Python" shot.
 | 3:25–3:45 | Change to **HL7 · unknown member — error path** and run. Show the error card from `check_eligibility` with its hint, then `NEEDS_REVIEW` | "When the member is not found, the tool returns a helpful error and the hint. The agent doesn't invent eligibility and doesn't substitute another member — it ends NEEDS_REVIEW for a human to check." |
 | 3:45–4:00 | Quick cut to `agent/tools.py` / `agent/loop.py` (optional) and the `logs/` folder | "The repo has five tools with names, descriptions, schemas, helpful errors, the full loop, 26 passing tests, and the recorded logs for every example." |
 
-## Links to put on the LMS
+## Publishing the demo
 
-1. YouTube link (unlisted is fine).
-2. GitHub repo link (push this folder, then add the URL to the README's video line and submit both).
+Upload the video as Unlisted or Public and add its URL to the README's Demo
+video line. Push `preauth-copilot` to GitHub and link the repo beside the video.
 
 ## Quick checks before upload
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record live Gemini runs for the examples and write the submission logs.
+"""Record live Gemini runs for the examples and write the readable logs.
 
 Usage (with the server running on http://127.0.0.1:8000):
     .venv/bin/python scripts/record_examples.py
