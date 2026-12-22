@@ -1,24 +1,126 @@
 # PreAuth Pilot
 
-**Prior-auth eligibility checks that show their work.**
+**The eligibility check before the prior-authorization request goes out.**
 
-Paste an HL7 v2 or X12 278 message. PreAuth Pilot's agent reads it, runs the
-payer checks it needs, and tells you whether the prior-authorization request
+PreAuth Pilot is a Chrome side-panel agent for clinic teams. Paste the HL7 v2
+or X12 278 message you already have. It checks the payer's rules for that
+patient and service, then tells you whether the prior-authorization request
 is ready to submit — showing every thought, tool call and result.
+
+## What is prior authorization?
+
+In US healthcare, prior authorization (also called **pre-certification**) is a
+health insurer's requirement that a service be approved before it is delivered.
+The plan — the *payer* — checks that the service is covered for this member
+and meets its rules. Common examples are MRIs, surgeries, specialty drugs and
+out-of-network referrals.
+
+Without that approval a claim can be denied; a late or incomplete request can
+delay the scan or the procedure. It is an administrative approval process,
+separate from the clinical decision to treat.
+
+**"Eligibility" in this project means one specific thing: is this
+prior-authorization request ready?** That is:
+
+- the member's coverage is active on the date of service;
+- the payer covers the service, and its policy says whether prior authorization
+  is required;
+- the ordering provider is in the payer's network;
+- and no authorization is already active on file.
+
+It does **not** predict whether the payer will approve the clinical request.
+An LLM can read the message, but it cannot know these answers — they live in
+payer APIs. That is why the agent calls tools.
+
+*Terms: payer = the health plan or insurer; member = the patient on that plan;
+CPT code = the procedure/service code; HL7 v2 = the message format EHRs use;
+X12 278 = the standard prior-authorization request transaction.*
+
+## The problem
+
+Before a coordinator can submit a prior-authorization request, they have to
+answer a short but repetitive set of questions in different places: the EHR,
+the payer portal, the network directory, a policy PDF, or a phone call.
+
+- Is coverage active on the service date?
+- Does this payer require prior authorization for this code — and what
+  clinical criteria and documents does it want?
+- Is the ordering provider in network?
+- Is there already an active authorization, or did the old one expire?
+
+Every missing detail is another call, another rework or another rejected
+request — while the patient waits. A bare LLM would guess those facts.
+PreAuth Pilot automates the pre-submission check from the message the clinic
+already has.
+
+## How it helps
+
+- **One check, not four lookups.** One run checks coverage, policy, network
+  and existing authorizations together.
+- **Catch the problem before submitting.** It surfaces whether prior auth is
+  needed, which documents and criteria apply, and whether the provider is in
+  network.
+- **An audit trail, not a black box.** Every verdict comes with the exact tool
+  call, arguments and payer response behind it — the expiry message is
+  visible, the authorization number is quoted.
+- **No re-keying.** It reads the HL7 or X12 message; staff do not retype the
+  patient, service code or provider.
+- **A clear next step.** Submit the request with this documentation, fix this
+  member ID, or do nothing because no prior auth is needed.
+
+The result is less manual rework and fewer avoidable denials on the way to
+care.
+
+## Who it is for
+
+Customers are clinics and organisations that send prior-authorization requests:
+
+- **Specialty practices and imaging centers** (orthopedics, radiology,
+  cardiology, surgery) that order high volumes of scans and procedures.
+- **Ambulatory surgery centers and health-system access centers.**
+- **Revenue-cycle management (RCM) and billing companies** that run prior-auth
+  work for several practices.
+- **EHR and integration teams** that want the check where their HL7/X12
+  messages already live.
+
+The daily users are **prior-authorization coordinators, referral coordinators
+and front-desk staff**. The buyer is typically the **practice manager,
+director of revenue cycle or COO**.
+
+This is not a payer medical-review tool, a patient-facing price lookup or a
+submission portal. It is the pre-submission check that makes the request
+correct before anyone sends it.
+
+## What you get
+
+One run ends in a single verdict:
+
+| Verdict | What it tells the coordinator |
+|---|---|
+| `READY_TO_SUBMIT` | Coverage active, provider in network, prior auth required, and no active authorization on file — submit the request. |
+| `NO_PRIOR_AUTH_NEEDED` | Coverage active, provider in network, and the payer's policy says this service needs no prior authorization. |
+| `ALREADY_AUTHORIZED` | An active authorization is on file (its number is in the answer); nothing to send. |
+| `NOT_ELIGIBLE` | Coverage is inactive, the member was not found, or the service is not covered. |
+| `NEEDS_REVIEW` | Missing data, a tool error, an out-of-network provider or conflicting evidence — a human should check. |
+
+Each run also returns the parsed patient, member and service fields, the
+policy's required documents and clinical criteria, and a next step. The panel
+shows every tool call and result; **Copy log** and **Download JSON** export
+the full transcript.
 
 <img src="docs/screenshots/02-result.png" width="430" alt="PreAuth Pilot side panel: READY_TO_SUBMIT verdict and a five-step agent trace">
 
-## Why this needs an agent
+## How it works
 
-An LLM can read a message, but it cannot know whether that member's coverage is
-active on the service date, whether the CPT code needs prior authorization,
-whether the provider is in-network, or whether an authorization already exists.
-Those answers come from a payer API. The agent decides which check to run next
-from the last result and assembles a verdict from the evidence.
+The LLM does not parse the message and it does not remember payer rules. It
+gets one job: from the message and the results of the tools it has called,
+choose the next tool call or return a verdict.
 
-The model never parses the message itself: `parse_message` does that with real
-HL7 field positions. The other four tools call the simulated payer API
-(`/mock-api/...`) over HTTP. All data is synthetic — no PHI.
+`parse_message` is deterministic — it reads the real HL7 field positions or
+X12 segments. The other four tools call the payer API (`/mock-api/...` in this
+prototype, with synthetic data) over HTTP. The model only sees the JSON its
+tools return; it never invents payer data. The loop is small: tool call, result
+appended to the transcript, next LLM call.
 
 ## Run it
 
@@ -44,7 +146,7 @@ Free-tier Gemini allows 15 requests/minute. A run takes 6–8 LLM calls; the
 client retries a 429 after the delay Gemini reports, so the first run can take
 a minute or two. A paid key is much faster.
 
-## What the agent does
+## A run, step by step
 
 ```
 side panel ──POST /api/check/stream (NDJSON)──▶ FastAPI (server.py)
@@ -78,9 +180,8 @@ The loop (`agent/loop.py`) is deliberately small:
 4. Every turn — the model's `thought`, tool name, arguments and result — is
    streamed to the panel immediately, not just the final answer.
 
-The five verdicts are `READY_TO_SUBMIT`, `NO_PRIOR_AUTH_NEEDED`,
-`ALREADY_AUTHORIZED`, `NOT_ELIGIBLE` and `NEEDS_REVIEW`. Their rules and the
-checklist are in `agent/prompts.py`.
+The rules for these five verdicts and the checklist live in
+`agent/prompts.py`.
 
 ## The five tools
 
