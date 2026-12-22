@@ -225,6 +225,9 @@ quotes the two existing authorizations by number. Example 4 is the error path:
 the member ID from the message is not found, the `check_eligibility` hint says
 not to substitute another member, and the agent finishes `NEEDS_REVIEW`.
 
+[Full exported trace of a `NO_PRIOR_AUTH_NEEDED` run](logs/full-trace-no-prior-auth-needed.md) —
+4 LLM calls, 3 tool calls, every message and tool result.
+
 ## Repository map
 
 ```
@@ -270,7 +273,7 @@ narration are reproducible from
 [`scripts/demo-video/record.mjs`](scripts/demo-video/record.mjs); the outline is
 in [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md).
 
-YouTube: **`<!-- YouTube link -->`**
+YouTube: **[Watch the demo on YouTube](https://youtu.be/U5tinfvR7lM)**
 
 ## Limits (deliberate)
 

@@ -1,6 +1,6 @@
 # PreAuth Pilot demo video — 2:42
 
-**Files:** [preauth-pilot-demo.mp4](demo/preauth-pilot-demo.mp4) · [thumbnail](demo/preauth-pilot-demo-thumbnail.png)
+**Files:** [preauth-pilot-demo.mp4](demo/preauth-pilot-demo.mp4) · [thumbnail](demo/preauth-pilot-demo-thumbnail.png) · [YouTube](https://youtu.be/U5tinfvR7lM)
 
 1920×1080, 30 fps, H.264 with AAC narration. The Chrome side panel is the real
 unpacked extension in Chromium. The tool steps are the live runs in

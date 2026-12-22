@@ -20,3 +20,6 @@ whole message transcript and timings.
 The system prompt asks for a one-sentence `thought` each turn — a plan, not
 hidden chain-of-thought. The transcript also includes the model's raw JSON
 replies, so nothing is summarised away.
+
+[Full exported trace of a `NO_PRIOR_AUTH_NEEDED` office-visit run](full-trace-no-prior-auth-needed.md) —
+run `a8e5ea93b351`, 4 LLM calls, 3 tool calls, 12.3 seconds.
