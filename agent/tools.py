@@ -259,7 +259,7 @@ def _validate_arguments(name: str, args: Any) -> dict[str, Any]:
         if expected and not _type_ok(value, expected):
             raise ToolError(
                 f"{name}: argument '{key}' must be a {expected}; got {type(value).__name__}.",
-                f"Pass {key} as a {expected}. Example: {json.dumps(schema['properties'][key].get('description', ''))}",
+                f"Pass {key} as a {expected}. {schema['properties'][key].get('description', '')}",
             )
     return args
 
