@@ -1,0 +1,16 @@
+{
+  "title": "Prior authorization is how a health plan approves care before it happens. PreAuth Pilot checks whether that request is eligible — from the HL7 or X12 message your clinic already has — and shows the evidence.",
+  "problem": "Before the request goes out, the coordinator needs four answers: is coverage active on the service date; does this code need prior authorization, and what does it require; is the provider in network; and is an authorization already on file? Those answers come from a payer API. Not from the model.",
+  "live": "Here is an HL7 admission with a knee MRI order. I click Check eligibility.",
+  "parse": "First, the agent calls parse message. The parser reads the member ID, the service code, and the service date from the actual HL7 fields. That result goes back into the transcript, so the next call carries the whole history.",
+  "eligibility": "It checks eligibility. Coverage is active on the service date.",
+  "policy": "It looks up the prior authorization policy: this code needs approval — and the criteria and documents are right there.",
+  "network": "Then the provider network lookup: in network, tier one.",
+  "existing": "It checks for an existing authorization. One exists — but it is expired.",
+  "verdict": "The verdict is ready to submit. It also names the documents and the three business day turnaround. Every conclusion is backed by a tool result on screen.",
+  "export": "Every turn is kept. Copy the log or download the JSON to see the whole transcript: the prompts, the replies, every argument and result.",
+  "x12": "An X12 278 request can carry two service lines. The agent loops over both codes, and finds both active authorizations: one zero zero four two, and one zero zero four three. Already authorized. No further action.",
+  "error": "And when the member is not found, the tool returns an error and a hint. The agent does not substitute another member, or invent an answer. It ends at needs review.",
+  "arch": "Inside, the Chrome panel talks to a Fast API agent. Every turn, Gemini gets the whole transcript and replies in JSON: a thought and a tool call. Five custom tools call the payer API; failures come back as structured hints. Twenty six tests cover the parsers, the loop and the API.",
+  "end": "PreAuth Pilot. See the evidence, then submit the request. Code, tests and logs are on GitHub."
+}

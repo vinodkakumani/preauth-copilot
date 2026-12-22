@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PreAuth Pilot demo stage</title>
+<!-- Title, problem, architecture and end cards for the demo video. record.mjs opens this with
+     ?scene=<name> and fills the few data-* slots, so the words on screen match the app. -->
+<style>
+  :root {
+    --accent: #5eead4;
+    --accent-soft: rgba(94, 234, 212, .12);
+    --fg: #f2f8f7;
+    --muted: #91a9a6;
+    --line: rgba(255, 255, 255, .10);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--fg);
+    background:
+      radial-gradient(1200px 800px at 18% 12%, rgba(13, 110, 110, .42) 0%, transparent 60%),
+      radial-gradient(900px 700px at 90% 100%, rgba(18, 83, 97, .34) 0%, transparent 60%),
+      #071311;
+    display: grid; place-items: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  .scene { display: none; text-align: center; width: 100%; }
+  .scene.on { display: block; }
+  .rise { opacity: 0; transform: translateY(18px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .d1 { animation-delay: .15s } .d2 { animation-delay: .45s } .d3 { animation-delay: .8s }
+  .d4 { animation-delay: 1.15s } .d5 { animation-delay: 1.5s } .d6 { animation-delay: 1.85s }
+  .d7 { animation-delay: 2.2s }
+
+  .logo { display: inline-flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 700; letter-spacing: -.02em; }
+  .logo img { width: 84px; height: 84px; border-radius: 20px; }
+  .ver { font-weight: 500; color: var(--muted); }
+  h1 { font-size: 94px; line-height: 1.04; letter-spacing: -.04em; font-weight: 750; margin-top: 44px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  h2 { font-size: 68px; line-height: 1.08; letter-spacing: -.035em; font-weight: 730; }
+  h2 em { font-style: normal; color: var(--accent); }
+  .sub { margin-top: 28px; font-size: 31px; line-height: 1.4; color: var(--muted); }
+  .eyebrow { font-size: 22px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+
+  /* problem: four questions */
+  .problem .qs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; width: 1540px; margin: 45px auto 0; text-align: left; }
+  .q { display: flex; align-items: center; gap: 24px; padding: 22px 28px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.035); }
+  .q .n { font: 700 27px ui-monospace, "SFMono-Regular", Menlo, monospace; color: var(--accent); flex: none; }
+  .q .txt { font-size: 35px; line-height: 1.25; letter-spacing: -.015em; font-weight: 620; }
+  .problem .foot { margin-top: 40px; font-size: 29px; color: var(--muted); }
+  .problem .foot b { color: var(--fg); }
+
+  /* architecture */
+  .arch { width: 1740px; margin: 48px auto 0; }
+  .flow { display: grid; grid-template-columns: 1fr 54px 1.14fr 54px 1.05fr 54px 1.1fr; align-items: stretch; text-align: left; }
+  .flow .box { padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.035); }
+  .flow .box.hot { border-color: rgba(94,234,212,.55); background: linear-gradient(180deg, rgba(94,234,212,.12), rgba(94,234,212,.025)); }
+  .flow h3 { font-size: 28px; letter-spacing: -.02em; font-weight: 700; margin-bottom: 10px; }
+  .flow p { font-size: 21px; line-height: 1.42; color: var(--muted); }
+  .flow code { font: 500 20px ui-monospace, "SFMono-Regular", Menlo, monospace; color: #c3f5ec; }
+  .arrow { height: 2px; align-self: center; background: linear-gradient(90deg, transparent, var(--accent)); margin: 0 14px; position: relative; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -6px; border: 7px solid transparent; border-left: 11px solid var(--accent); border-right: 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+  .tool { font: 600 22px ui-monospace, "SFMono-Regular", Menlo, monospace; padding: 10px 17px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.04); color: #d6f4ef; }
+  .tool b { color: var(--accent); font-weight: 500; }
+  .arch .foot { margin-top: 32px; font-size: 29px; color: var(--muted); }
+  .arch .foot b { color: var(--fg); }
+
+  /* end */
+  .links { margin-top: 46px; font: 500 30px ui-monospace, "SFMono-Regular", Menlo, monospace; color: var(--fg); }
+  .links span { color: var(--muted); }
+  .credit { margin-top: 30px; font-size: 25px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="scene" id="title">
+  <div class="logo rise d1"><img src="../../extension/icons/icon128.png" alt="" />PreAuth Pilot</div>
+  <h1 class="rise d2">Prior-auth eligibility checks<br /><em>that show their work.</em></h1>
+  <p class="sub rise d3">Paste an HL7 v2 or X12 278 message. Watch the agent check the payer's rules<br />before the request goes out.</p>
+</section>
+
+<section class="scene" id="problem">
+  <p class="eyebrow rise d1">Before the request goes out</p>
+  <h2 class="rise d2">Four payer questions. <em>One loop.</em></h2>
+  <div class="qs">
+    <div class="q rise d3"><span class="n">01</span><span class="txt">Is coverage active on the service date?</span></div>
+    <div class="q rise d4"><span class="n">02</span><span class="txt">Does this code need prior auth — and what does it require?</span></div>
+    <div class="q rise d5"><span class="n">03</span><span class="txt">Is the ordering provider in the payer's network?</span></div>
+    <div class="q rise d6"><span class="n">04</span><span class="txt">Is an authorization already on file?</span></div>
+  </div>
+  <p class="foot rise d7">A model cannot know these answers. <b>They come from a payer API — and PreAuth Pilot calls the tools to get them.</b></p>
+</section>
+
+<section class="scene" id="arch">
+  <p class="eyebrow rise d1">How it works</p>
+  <h2 class="rise d1">A small loop. <em>Real tools.</em></h2>
+  <div class="arch">
+    <div class="flow">
+      <div class="box rise d2">
+        <h3>Chrome side panel</h3>
+        <p>captures the message<br />streams every step</p>
+      </div>
+      <div class="arrow" style="animation-delay:.5s"></div>
+      <div class="box rise d3">
+        <h3>FastAPI agent loop</h3>
+        <p>re-sends the <b>whole transcript</b> on every turn</p>
+      </div>
+      <div class="arrow" style="animation-delay:.9s"></div>
+      <div class="box rise d4">
+        <h3>Gemini · JSON</h3>
+        <p><code>thought</code> + <code>tool call</code><br />or a final <code>verdict</code></p>
+      </div>
+      <div class="arrow" style="animation-delay:1.3s"></div>
+      <div class="box rise d5 hot">
+        <h3>5 custom tools</h3>
+        <p>parser + payer checks<br />errors come back as hints</p>
+      </div>
+    </div>
+    <div class="tools rise d6">
+      <span class="tool">parse_message</span>
+      <span class="tool">check_eligibility</span>
+      <span class="tool">get_prior_auth_policy</span>
+      <span class="tool">check_provider_network</span>
+      <span class="tool">find_existing_authorization</span>
+    </div>
+    <p class="foot rise d7">Every tool call and result stays in the transcript. <b>Every verdict is evidence-backed.</b></p>
+  </div>
+</section>
+
+<section class="scene" id="end">
+  <div class="logo rise d1"><img src="../../extension/icons/icon128.png" alt="" />PreAuth Pilot</div>
+  <h1 class="rise d2">See the evidence.<br /><em>Then submit the request.</em></h1>
+  <div class="links rise d3"><span>Open source (MIT) ·</span> github.com/vinodkakumani/preauth-copilot</div>
+  <p class="credit rise d4">Chrome side panel · FastAPI · Gemini · 5 custom tools</p>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById(q.get('scene') || 'title').classList.add('on');
+  const data = JSON.parse(q.get('data') || '{}');
+  for (const el of document.querySelectorAll('[data-version]')) el.textContent = data.version ?? '';
+</script>
+</body>
+</html>

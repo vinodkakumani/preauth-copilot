@@ -261,8 +261,16 @@ step cards/verdict, and exercises Download JSON and Clear. Screenshots land in
 
 ## Demo video
 
-Recording plan and narration: [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md).
-Demo video URL: **`<!-- YouTube link -->`**
+▶️ **[Watch the 2:42 demo](docs/demo/preauth-pilot-demo.mp4)** · [thumbnail](docs/demo/preauth-pilot-demo-thumbnail.png)
+
+The recording drives the real Chrome side panel through a full HL7 run, an X12
+278 with two service lines, and the unknown-member error path. It replays the
+same live records that are in `logs/runs/`. The 1920×1080 / 30 fps video and
+narration are reproducible from
+[`scripts/demo-video/record.mjs`](scripts/demo-video/record.mjs); the outline is
+in [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md).
+
+YouTube: **`<!-- YouTube link -->`**
 
 ## Limits (deliberate)
 
