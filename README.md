@@ -228,6 +228,9 @@ not to substitute another member, and the agent finishes `NEEDS_REVIEW`.
 [Full exported trace of a `NO_PRIOR_AUTH_NEEDED` run](logs/full-trace-no-prior-auth-needed.md) —
 4 LLM calls, 3 tool calls, every message and tool result.
 
+[Full exported trace of an `ALREADY_AUTHORIZED` run](logs/full-trace-already-authorized.md) —
+8 LLM calls, 7 tool calls, both service lines, every message and tool result.
+
 ## Repository map
 
 ```
