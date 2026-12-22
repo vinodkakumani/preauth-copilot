@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PreAuth Pilot</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.6l7.3 2.7v5.5c0 4.6-3.1 8.1-7.3 10.2-4.2-2.1-7.3-5.6-7.3-10.2V5.3L12 2.6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M8.4 12.1l2.4 2.4 4.8-5.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div class="brandtext">
+        <h1>PreAuth Pilot</h1>
+        <p class="tagline">prior-auth eligibility agent</p>
+      </div>
+    </div>
+    <button id="conn" class="conn" type="button" data-state="checking" title="Check server connection">
+      <span class="dot" aria-hidden="true"></span><span id="connText">connecting</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="card input-card" aria-label="Message input">
+      <div class="field-row">
+        <label class="eyebrow" for="example">Example messages</label>
+        <select id="example" aria-label="Load an example message">
+          <option value="">loading examples…</option>
+        </select>
+      </div>
+
+      <label class="eyebrow" for="message">HL7 v2 or X12 278 message</label>
+      <textarea id="message" spellcheck="false" autocomplete="off"
+        placeholder="Paste a full HL7 v2 message (starts with MSH) or an X12 278 request (starts with ISA)…"></textarea>
+      <div class="input-meta">
+        <span id="charCount">0 chars</span>
+        <span id="formatChip" class="format-chip" hidden></span>
+      </div>
+      <div class="actions">
+        <button id="run" class="btn primary" type="button">Check eligibility</button>
+        <button id="clear" class="btn ghost" type="button">Clear</button>
+      </div>
+    </section>
+
+    <div id="banner" class="banner" role="alert" hidden></div>
+
+    <section id="progress" class="card progress" hidden aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <div class="progress-text">
+        <strong id="progressMain">Thinking…</strong>
+        <div id="progressSub" class="muted"></div>
+      </div>
+      <span id="elapsed" class="elapsed">0s</span>
+    </section>
+
+    <section id="result" hidden>
+      <article id="verdictCard" class="card verdict-card" data-tone="neutral">
+        <div class="verdict-top">
+          <span class="eyebrow">Verdict</span>
+          <span id="verdictBadge" class="badge"></span>
+        </div>
+        <h2 id="verdictTitle"></h2>
+        <p id="answer" class="answer"></p>
+        <div id="verdictMeta" class="verdict-meta"></div>
+      </article>
+
+      <div class="trace-head">
+        <h2>Agent trace</h2>
+        <span id="traceCount" class="muted">0 tool calls</span>
+      </div>
+      <p class="trace-intro muted">Each card is one LLM turn: its stated thought, the tool it called, and the result it got back. The full history is resent on every turn.</p>
+      <ol id="steps" class="steps"></ol>
+      <div id="notes" class="notes" hidden></div>
+      <div class="log-actions">
+        <button id="copyLog" class="btn ghost" type="button">Copy log</button>
+        <button id="downloadLog" class="btn ghost" type="button">Download JSON</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <details class="card settings">
+      <summary>Server connection</summary>
+      <label class="eyebrow" for="apiBase">Agent API base URL</label>
+      <div class="server-row">
+        <input id="apiBase" type="url" spellcheck="false" autocomplete="off" value="http://127.0.0.1:8000">
+        <button id="saveBase" class="btn ghost" type="button">Save</button>
+      </div>
+      <p class="hint">Default: <code>http://127.0.0.1:8000</code>. The extension is only allowed to call localhost.</p>
+    </details>
+    <p class="footnote">Demo only · synthetic payer data · not a coverage decision.</p>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "authorization_number": "AUTH-PA-10042",
+    "member_id": "MEM884210",
+    "service_code": "72148",
+    "status": "APPROVED",
+    "valid_from": "2026-12-01",
+    "valid_through": "2027-03-01"
+  },
+  {
+    "authorization_number": "AUTH-PA-10043",
+    "member_id": "MEM884210",
+    "service_code": "72158",
+    "status": "APPROVED",
+    "valid_from": "2026-12-01",
+    "valid_through": "2027-03-01"
+  },
+  {
+    "authorization_number": "AUTH-PA-09982",
+    "member_id": "MEM558273",
+    "service_code": "73721",
+    "status": "APPROVED",
+    "valid_from": "2025-01-01",
+    "valid_through": "2025-06-30"
+  }
+]

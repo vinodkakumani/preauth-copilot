@@ -1,0 +1,12 @@
+{
+  "name": "preauth-pilot-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "node scripts/e2e-extension.mjs",
+    "shots": "node scripts/take-screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0"
+  }
+}

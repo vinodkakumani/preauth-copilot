@@ -1,0 +1,62 @@
+{
+  "PAY7710": {
+    "73721": {
+      "description": "MRI knee without contrast",
+      "coding_system": "CPT",
+      "covered": true,
+      "prior_auth_required": true,
+      "clinical_criteria": [
+        "Knee pain for at least 6 weeks",
+        "A documented trial of conservative care (rest, physical therapy, or medication)",
+        "No knee MRI in the previous 6 months"
+      ],
+      "required_documents": [
+        "Signed order from the ordering provider",
+        "Clinical notes describing symptoms and conservative treatment",
+        "Prior imaging reports, if available"
+      ],
+      "turnaround_business_days": 3
+    },
+    "72148": {
+      "description": "MRI lumbar spine without contrast",
+      "coding_system": "CPT",
+      "covered": true,
+      "prior_auth_required": true,
+      "clinical_criteria": [
+        "Low back pain for at least 6 weeks",
+        "A documented trial of conservative care for at least 4 weeks",
+        "No lumbar MRI in the previous 6 months"
+      ],
+      "required_documents": [
+        "Signed order from the ordering provider",
+        "Clinical notes describing symptoms and treatment to date"
+      ],
+      "turnaround_business_days": 3
+    },
+    "72158": {
+      "description": "MRI lumbar spine with and without contrast",
+      "coding_system": "CPT",
+      "covered": true,
+      "prior_auth_required": true,
+      "clinical_criteria": [
+        "Low back pain for at least 6 weeks",
+        "A documented trial of conservative care for at least 4 weeks",
+        "Contrast is clinically necessary, or a prior non-contrast study was inconclusive"
+      ],
+      "required_documents": [
+        "Signed order from the ordering provider",
+        "Clinical notes describing symptoms, treatment to date and why contrast is needed"
+      ],
+      "turnaround_business_days": 3
+    },
+    "99213": {
+      "description": "Office visit, established patient (15-29 min)",
+      "coding_system": "CPT",
+      "covered": true,
+      "prior_auth_required": false,
+      "clinical_criteria": [],
+      "required_documents": [],
+      "turnaround_business_days": 0
+    }
+  }
+}

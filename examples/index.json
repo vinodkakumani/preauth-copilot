@@ -1,0 +1,27 @@
+[
+  {
+    "id": "hl7-ready",
+    "label": "HL7 · MRI knee — ready to submit",
+    "file": "01-hl7-ready-to-submit.hl7"
+  },
+  {
+    "id": "x12-authorized",
+    "label": "X12 278 · lumbar MRIs — already authorized",
+    "file": "02-x12-already-authorized.x12"
+  },
+  {
+    "id": "hl7-inactive",
+    "label": "HL7 · coverage expired — not eligible",
+    "file": "03-hl7-inactive-coverage.hl7"
+  },
+  {
+    "id": "hl7-unknown-member",
+    "label": "HL7 · unknown member — error path",
+    "file": "04-hl7-unknown-member.hl7"
+  },
+  {
+    "id": "hl7-no-prior-auth",
+    "label": "HL7 · office visit — no prior auth needed",
+    "file": "05-hl7-no-prior-auth-needed.hl7"
+  }
+]
