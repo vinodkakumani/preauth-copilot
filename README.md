@@ -287,7 +287,7 @@ submission, authentication, audit log or persistence. Every identifier the
 agent passes to a lookup must come from `parse_message`; the prompt and tool
 hints both enforce that.
 
-PreAuth Pilot is also the first agent surface for OpenInterLinkX: tool
+PreAuth Pilot is also the first agent surface for OpenLink: tool
 descriptions/JSON Schemas, deterministic validation, readable error hints and
 a complete agent trace — the same contract a module registry will need.
 
